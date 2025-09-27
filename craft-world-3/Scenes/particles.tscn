@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://ef3kb5o454vk"]
+
+[ext_resource type="Script" uid="uid://b61jgej6dcpp6" path="res://Scripts/particles.gd" id="1_lrx72"]
+
+[sub_resource type="Curve" id="Curve_d8etm"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7481203, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49709868), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_xnif8"]
+curve = SubResource("Curve_d8etm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1nvrg"]
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+scale_min = 0.79999995
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_xnif8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrx72"]
+albedo_color = Color(0.3631762, 0.22880745, 0.012747429, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7pyg6"]
+material = SubResource("StandardMaterial3D_lrx72")
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="particles" type="GPUParticles3D"]
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 120
+process_material = SubResource("ParticleProcessMaterial_1nvrg")
+draw_pass_1 = SubResource("BoxMesh_7pyg6")
+script = ExtResource("1_lrx72")
